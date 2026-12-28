@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Uji regresi 18 checker skill
+      - name: Uji regresi 19 checker skill
         run: sh .opencode/scripts/test-checkers.sh
       - name: Jalankan checker pada file proyek
         run: sh .opencode/scripts/check-all.sh

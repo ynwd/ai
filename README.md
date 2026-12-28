@@ -1,6 +1,6 @@
 # ai — OpenCode Standards & Agents
 
-Kumpulan **18 skill standar** dan **7 agent** untuk membangun perangkat lunak yang konsisten, aman, aksesibel, dan dapat diverifikasi dengan OpenCode V2.
+Kumpulan **19 skill standar** dan **7 agent** untuk membangun perangkat lunak yang konsisten, aman, aksesibel, dan dapat diverifikasi dengan OpenCode V2.
 
 ## Struktur
 
@@ -18,16 +18,17 @@ opencode.jsonc                 # konfigurasi proyek (instructions, permission pe
 │   └── README.md              # aturan status & handoff
 ├── scripts/
 │   ├── check-all.sh           # jalankan checker + lint/test proyek
-│   └── test-checkers.sh       # uji regresi 18 checker + hook
-├── skills/<id>/               # 18 skill (SKILL.md + references/ + scripts/)
+│   └── test-checkers.sh       # uji regresi 19 checker + hook
+├── skills/<id>/               # 19 skill (SKILL.md + references/ + scripts/)
 └── agents/<id>.md             # 7 agent
 ```
 
-## Skill (18)
+## Skill (19)
 
 | Kelompok | Skill |
 | --- | --- |
-| Git & fondasi web | `git-standards`, `html-standards`, `css-standards`, `tailwind-standards` |
+| Prinsip & Git | `engineering-principles-standards`, `git-standards` |
+| Fondasi web | `html-standards`, `css-standards`, `tailwind-standards` |
 | Bahasa & UI | `javascript-standards`, `typescript-standards`, `react-standards`, `react-typescript-standards`, `i18n-design-system-standards` |
 | Runtime backend | `nodejs-standards`, `bun-standards`, `golang-standards` (baseline Go 1.27) |
 | Data & kontrak | `database-standards`, `api-design-standards` |
@@ -60,7 +61,7 @@ Alur: **planner (approval) → orchestrator → [MAYOR: loop builder ↔ reviewe
 ## Verifikasi
 
 ```sh
-sh .opencode/scripts/test-checkers.sh       # uji 18 checker + pre-commit hook (good/bad)
+sh .opencode/scripts/test-checkers.sh       # uji 19 checker + pre-commit hook (good/bad)
 sh .opencode/scripts/check-all.sh           # checker + pemeriksaan sesuai stack yang ada
 
 # Aktifkan hook pre-commit (opsional):

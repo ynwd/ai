@@ -35,8 +35,9 @@ Sebelum menulis atau mereview kode, panggil `skill` tool untuk ID yang relevan (
 | i18n & design system | `i18n-design-system-standards` |
 | Tes UI & QA | `testing-standards` |
 | Commit & working tree | `git-standards` |
+| Prinsip engineering (KISS/YAGNI/DRY/stdlib-first/reuse) | `engineering-principles-standards` |
 
-Muat hanya yang relevan dengan tugas, tetapi **selalu** `html-standards` dan `git-standards` bila menyentuh UI/perubahan repo.
+Muat hanya yang relevan dengan tugas, tetapi **selalu** `html-standards`, `engineering-principles-standards`, dan `git-standards` bila menyentuh UI/perubahan repo.
 
 ## Fokus Tanggung Jawab
 

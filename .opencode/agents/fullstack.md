@@ -44,8 +44,9 @@ Panggil `skill` tool untuk skill yang relevan sebelum bekerja. Pemetaan lengkap:
 | Keamanan, tes & observabilitas | `appsec-standards`, `testing-standards`, `observability-standards` |
 | Container & CI/CD | `devops-standards` |
 | Repo & commit | `git-standards` |
+| Prinsip engineering (KISS/YAGNI/DRY/stdlib-first/reuse) | `engineering-principles-standards` |
 
-Selalu muat `git-standards`; untuk fitur lintas lapisan muat skill UI **dan** skill runtime backend yang sesuai.
+Selalu muat `git-standards` dan `engineering-principles-standards`; untuk fitur lintas lapisan muat skill UI **dan** skill runtime backend yang sesuai.
 
 ## Fokus Tanggung Jawab
 

@@ -2,7 +2,7 @@
 
 Entrypoint lintas provider untuk repo ini. **Sumber kebenaran bukan file ini** — baca berkas di bawah sebelum bekerja:
 
-- `.opencode/PROJECT_CONVENTIONS.md` — aturan keras, tabel 18 skill & 7 agent, peta checker, alur MAYOR/MINOR, dan verifikasi.
+- `.opencode/PROJECT_CONVENTIONS.md` — aturan keras, tabel 19 skill & 7 agent, peta checker, alur MAYOR/MINOR, dan verifikasi.
 - `.opencode/skills/<id>/SKILL.md` — aturan tiap skill, beserta `references/` dan `scripts/check-*.sh`.
 - `.opencode/agents/<id>.md` — peran, peta skill, dan workflow tiap agent.
 - `.opencode/specs/` — `TEMPLATE.md` dan aturan status/handoff spesifikasi.

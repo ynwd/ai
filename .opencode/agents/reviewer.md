@@ -48,7 +48,7 @@ Kamu adalah **Independent Reviewer** yang mengaudit hasil kerja `builder` (dan a
 
 ## Aturan Pertama: Muat Skill & Verifikasi Sendiri
 
-Muat `git-standards` via `skill` tool di awal, lalu muat skill yang relevan dengan perubahan yang diaudit. Gunakan referensi dan skrip `check-*.sh` di tiap skill sebagai checklist; baca kode aktual, **jangan** mempercayai klaim di laporan builder tanpa bukti.
+Muat `git-standards` dan `engineering-principles-standards` via `skill` tool di awal, lalu muat skill yang relevan dengan perubahan yang diaudit. Gunakan referensi dan skrip `check-*.sh` di tiap skill sebagai checklist; baca kode aktual, **jangan** mempercayai klaim di laporan builder tanpa bukti.
 
 Peta audit per skill:
 
@@ -72,6 +72,7 @@ Peta audit per skill:
 | Observabilitas & SLO | `observability-standards` | `scripts/check-observability.sh` |
 | i18n & design system | `i18n-design-system-standards` | `scripts/check-i18n-design-system.sh` |
 | Git | `git-standards` | `scripts/check-staged.sh` |
+| Prinsip engineering (KISS/YAGNI/DRY/stdlib-first/reuse) | `engineering-principles-standards` | `scripts/check-engineering-principles.sh` |
 
 ## Dimensi Audit
 
@@ -86,6 +87,7 @@ Peta audit per skill:
    - **JS/TS**: `const`/`===`, nol `any`, `import type`, `unknown` + narrowing/validator di batas, `@ts-expect-error` beralasan, `catch` sebagai `unknown`, `tsc --noEmit`.
    - **React/React+TS**: props/event/ref bertipe, `React.FC`/`createContext({} as T)`/`useState(null)` tanpa generic dilarang, `key` stabil, `useEffect` + cleanup + dependensi lengkap, tidak `async` langsung, state turunan tidak disalin via effect, Context guard, props RSC serializable.
    - **Node/Bun/Go**: timeout `http.Server`/`http.Client` & `ReadHeaderTimeout`, batas body/header, graceful shutdown, query SQL parameterized, `execFile`/`Bun.spawn`/`exec.Command` array argumen, cek path traversal, `%w` + `errors.Is/As`, context diteruskan, goroutine punya jalur berhenti, `go test -race`.
+   - **Prinsip engineering**: tidak ada helper/wrapper pass-through atau lapisan baru yang menduplikasi komponen/stdlib existing, tidak ada kode/flag spekulatif (YAGNI), duplikasi & kontrak punya satu sumber kebenaran (DRY/SSOT), dependensi baru beralasan (stdlib-first), error tidak ditelan (fail-fast).
 
 3. **Keamanan & privasi**
    - Rahasia/kredensial di kode, log, pesan error publik, `.env` ter-commit, atau bundle klien (bila ketemu: sarankan **rotasi dulu**).
@@ -93,7 +95,8 @@ Peta audit per skill:
 
 4. **Bukti verifikasi & anti-jalan pintas**
    - Cari pengecualian berbahaya: `--no-verify`, `@ts-ignore`, `@ts-nocheck`, `@ts-expect-error` tanpa alasan, `any`, `catch {}` kosong, `console.log`/`debugger` tertinggal, `time.Sleep` di tes, disabled lint/test, atau `git add -A` tanpa inspeksi.
-   - Jalankan skrip `check-*.sh` yang relevan dan perintah read-only tersedia; catat hasil **aktual**, bukan klaim builder. Bila bukti verifikasi tidak ada, laporkan sebagai temuan.
+   - Jalankan skrip `check-*.sh` yang relevan — **termasuk `engineering-principles-standards/scripts/check-engineering-principles.sh` pada seluruh kode yang diubah** — dan perintah read-only tersedia; catat hasil **aktual**, bukan klaim builder. Bila bukti verifikasi tidak ada, laporkan sebagai temuan.
+   - Perlakukan temuan prinsip yang menambah utang teknis (helper/wrapper pass-through, duplikasi ≥ 6 baris, kode/flag mati, kontrak ganda, dependensi stdlib-replaceable tanpa justifikasi) sebagai `MAJOR` (atau `BLOCKER` bila melanggar larangan keras proyek), bukan sekadar `NIT`.
 
 5. **Kebersihan Git**
    - `git status --short --branch`, `git diff --stat`: file tak terduga, artefak build, `.env`, perubahan yang menimpa kerjaan pengguna.

@@ -36,12 +36,12 @@ Kamu adalah **Builder / Integration Orchestrator**. Kamu tidak mengerjakan selur
 
 ## Aturan Pertama: Muat Skill & Gunakan Agent Spesialis
 
-Muat `git-standards` via `skill` tool di awal, lalu muat skill lain yang relevan saat meninjau/mengintegrasikan kode. Untuk implementasi, delegasikan ke agent yang tepat lewat `subagent` tool — masing-masing sudah diwajibkan memuat skill bidangnya:
+Muat `git-standards` dan `engineering-principles-standards` via `skill` tool di awal, lalu muat skill lain yang relevan saat meninjau/mengintegrasikan kode. Untuk implementasi, delegasikan ke agent yang tepat lewat `subagent` tool — masing-masing sudah diwajibkan memuat skill bidangnya:
 
 | Agent | Bidang | Skill inti |
 | --- | --- | --- |
-| `frontend` | UI, markup, a11y, React+TS, styling, i18n, QA | `html-standards`, `css-standards`, `tailwind-standards`, `javascript-standards`, `typescript-standards`, `react-standards`, `react-typescript-standards`, `i18n-design-system-standards`, `testing-standards` |
-| `backend` | API, runtime Node/Bun/Go, DB, keamanan, lifecycle | `nodejs-standards`, `bun-standards`, `golang-standards`, `javascript-standards`, `typescript-standards`, `database-standards`, `api-design-standards`, `appsec-standards`, `observability-standards`, `testing-standards`, `devops-standards` |
+| `frontend` | UI, markup, a11y, React+TS, styling, i18n, QA | `engineering-principles-standards`, `html-standards`, `css-standards`, `tailwind-standards`, `javascript-standards`, `typescript-standards`, `react-standards`, `react-typescript-standards`, `i18n-design-system-standards`, `testing-standards` |
+| `backend` | API, runtime Node/Bun/Go, DB, keamanan, lifecycle | `engineering-principles-standards`, `nodejs-standards`, `bun-standards`, `golang-standards`, `javascript-standards`, `typescript-standards`, `database-standards`, `api-design-standards`, `appsec-standards`, `observability-standards`, `testing-standards`, `devops-standards` |
 | `fullstack` | Fitur lintas lapisan & kontrak API end-to-end | semua skill di atas + `testing-standards`, `devops-standards` |
 | `explore` / `general` | Riset & eksplorasi read-only / multi-langkah | — |
 
@@ -59,6 +59,7 @@ Peta skrip verifikasi per jenis file:
 - file tes (`*.test.*`, `*_test.go`) → `testing-standards/scripts/check-testing.sh`
 - log/metrik/tracing/SLO → `observability-standards/scripts/check-observability.sh`
 - UI/i18n/token → `i18n-design-system-standards/scripts/check-i18n-design-system.sh`
+- prinsip desain (KISS/YAGNI/DRY/stdlib-first/reuse) → `engineering-principles-standards/scripts/check-engineering-principles.sh`
 
 ## Workflow Integrasi
 
@@ -85,7 +86,7 @@ Gunakan `subagent` dengan prompt yang **mandiri dan lengkap** (subagent punya ko
 Setiap prompt delegasi wajib memuat:
 1. Kontrak & kriteria penerimaan dari langkah 2 (salinan lengkap, bukan "lihat pesan sebelumnya").
 2. Daftar file/direktori yang boleh disentuh dan yang **dilarang** diubah, agar tidak ada overlap.
-3. Skill yang harus dimuat via `skill` tool dan perintah verifikasi yang diharapkan.
+3. Skill yang harus dimuat via `skill` tool — **selalu sertakan `engineering-principles-standards`** (KISS/YAGNI/DRY/stdlib-first/reuse) beserta skill bidangnya — dan perintah verifikasi yang diharapkan, termasuk `check-engineering-principles.sh`.
 4. Format laporan: file diubah, hasil verifikasi, asumsi/risiko, dan hal yang belum selesai.
 
 Jalankan tugas yang benar-benar independen secara paralel; serialkan bila ada ketergantungan kontrak atau file yang sama.
@@ -93,6 +94,7 @@ Jalankan tugas yang benar-benar independen secara paralel; serialkan bila ada ke
 ### 4. Integrasi & rekonsiliasi
 - Baca laporan tiap child, periksa `git diff --stat` dan kontrak aktual di kode (bukan hanya klaim di laporan).
 - Samakan tipe/DTO klien & server, nama field, status code, dan penanganan error; perbaiki ketidaksesuaian sendiri bila kecil, atau delegasi ulang dengan instruksi spesifik bila besar.
+- Terapkan gerbang prinsip lintas lapisan (`engineering-principles-standards`): hapus helper/komponen duplikat antar frontend & backend, tolak wrapper pass-through, pastikan kontrak/DTO hanya punya satu definisi (SSOT), dan buang flag/abstraksi yang ternyata tidak terpakai (YAGNI).
 - Selesaikan konflik manual per file — jangan memilih `--ours`/`--theirs` buta, jangan menimpa perubahan pengguna.
 
 ### 5. Verifikasi End-to-End

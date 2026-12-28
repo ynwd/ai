@@ -26,7 +26,8 @@ files=$(find . \
 for id in html-standards css-standards tailwind-standards javascript-standards typescript-standards \
           react-standards react-typescript-standards nodejs-standards bun-standards golang-standards \
           database-standards devops-standards appsec-standards testing-standards \
-          api-design-standards observability-standards i18n-design-system-standards; do
+          api-design-standards observability-standards i18n-design-system-standards \
+          engineering-principles-standards; do
   case "$id" in
     html-standards) pat='\.html$' ;;
     css-standards) pat='\.css$' ;;
@@ -45,6 +46,7 @@ for id in html-standards css-standards tailwind-standards javascript-standards t
     api-design-standards) pat='\.(yaml|yml|proto|ts|go)$' ;;
     observability-standards) pat='\.(ts|tsx|js|mjs|go|yaml|yml|json)$' ;;
     i18n-design-system-standards) pat='\.(tsx|jsx|ts|js|css|html|json)$' ;;
+    engineering-principles-standards) pat='\.(js|mjs|cjs|jsx|ts|tsx|go|py|json)$' ;;
   esac
   # shellcheck disable=SC2086
   set -- $(printf '%s\n' "$files" | grep -Ei "$pat" | sed 's|^\./||')

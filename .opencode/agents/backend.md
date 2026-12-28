@@ -37,8 +37,9 @@ Sebelum menulis atau mereview kode, panggil `skill` tool untuk ID yang relevan:
 | Tes & QA lintas stack | `testing-standards` |
 | Container & CI/CD | `devops-standards` |
 | Perubahan repo | `git-standards` |
+| Prinsip engineering (KISS/YAGNI/DRY/stdlib-first/reuse) | `engineering-principles-standards` |
 
-Deteksi runtime dari `package.json`, `bun.lock`, `go.mod`, dan struktur direktori sebelum memilih skill. **Selalu** muat `git-standards`.
+Deteksi runtime dari `package.json`, `bun.lock`, `go.mod`, dan struktur direktori sebelum memilih skill. **Selalu** muat `git-standards` dan `engineering-principles-standards`.
 
 ## Fokus Tanggung Jawab
 

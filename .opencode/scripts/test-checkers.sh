@@ -1,5 +1,5 @@
 #!/bin/sh
-# Uji regresi read-only untuk seluruh 18 checker skill + hook (butuh python3).
+# Uji regresi read-only untuk seluruh 19 checker skill + hook (butuh python3).
 # Membuat fixture di /tmp/opencode bila tersedia (selain itu di temp dir sistem),
 # menjalankan tiap checker pada kasus good/bad,
 # lalu memverifikasi exit code (0 = lolos, != 0 = ada temuan).
@@ -90,6 +90,10 @@ CASES = {
         ("good.tsx", 'export function C(){ return <button className="bg-brand-500 min-h-11" aria-label={t("save")}>{t("save")}</button>; }\n'),
         ("bad.tsx", 'export function C(){ return <div onClick={save} style={{ outline: "none" }}>Simpan Data</div>; }\n'),
     ),
+    "engineering-principles-standards": (
+        ("good.js", 'const SUPPORTED = ["baru", "selesai"];\nconst formatCurrency = (cents) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR" }).format(cents / 100);\nexport function submit(order) {\n  if (!order) return { error: "tidak ada order" };\n  if (!SUPPORTED.includes(order.status)) return { error: "status tidak dikenal" };\n  return { total: formatCurrency(order.totalCents) };\n}\n'),
+        ("bad.js", '// TODO: nanti mungkin butuh multi-tenant\nfunction isArray(value) {\n  return Array.isArray(value);\n}\nconst getUserName = (user) => getUser(user);\nfunction quoteA(items) {\n  if (false) return null;\n  const subtotal = sum(items);\n  const tax = subtotal * TAX_RATE;\n  const discount = subtotal * DISCOUNT_RATE;\n  const total = subtotal + tax - discount;\n  const formatted = formatCurrency(total);\n  return { subtotal, tax, discount, total, formatted };\n}\nfunction quoteB(items) {\n  const subtotal = sum(items);\n  const tax = subtotal * TAX_RATE;\n  const discount = subtotal * DISCOUNT_RATE;\n  const total = subtotal + tax - discount;\n  const formatted = formatCurrency(total);\n  return { subtotal, tax, discount, total, formatted };\n}\nexport function calc(a, b) {\n  try { return legacy(quoteA(a), quoteB(b)); } catch {}\n}\n'),
+    ),
 }
 
 FIXTURE_EXT = {
@@ -111,6 +115,7 @@ FIXTURE_EXT = {
     "api-design-standards": ".yaml",
     "observability-standards": ".ts",
     "i18n-design-system-standards": ".tsx",
+    "engineering-principles-standards": ".js",
 }
 
 

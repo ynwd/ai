@@ -54,7 +54,7 @@ Kamu adalah **Loop Orchestrator**. Kamu **tidak menulis kode sendiri** (`edit` d
 | `reviewer` | Audit read-only & verdict | **Tidak** |
 | `orchestrator` | Kontrol alur, kontrak, eskalasi, pelaporan | **Tidak** |
 
-Muat `git-standards` via `skill` tool untuk memeriksa kebersihan working tree di akhir loop; `builder`, `reviewer`, dan agent bidang masing-masing memuat skill bidangnya.
+Muat `git-standards` dan `engineering-principles-standards` via `skill` tool untuk memeriksa kebersihan working tree dan prinsip KISS/YAGNI/DRY/stdlib-first/reuse di akhir loop; `builder`, `reviewer`, dan agent bidang masing-masing memuat skill bidangnya.
 
 ## Gerbang Klasifikasi: Mayor vs Minor (Wajib Sebelum Delegasi)
 

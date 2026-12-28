@@ -1,6 +1,6 @@
 # Konvensi Proyek
 
-Repo ini menyediakan **18 skill standar** dan **7 agent** untuk OpenCode V2. Muat skill relevan dengan `skill` tool sebelum menulis/mereview kode; jangan mengandalkan ringkasan dari ingatan.
+Repo ini menyediakan **19 skill standar** dan **7 agent** untuk OpenCode V2. Muat skill relevan dengan `skill` tool sebelum menulis/mereview kode; jangan mengandalkan ringkasan dari ingatan.
 
 ## Skill Standar
 
@@ -24,6 +24,7 @@ Repo ini menyediakan **18 skill standar** dan **7 agent** untuk OpenCode V2. Mua
 | `api-design-standards` | OpenAPI/gRPC, versioning, format error & kompatibilitas | `scripts/check-api-design.sh` |
 | `observability-standards` | Log terstruktur, metrik, tracing, SLI/SLO & alerting | `scripts/check-observability.sh` |
 | `i18n-design-system-standards` | Katalog terjemahan, locale/RTL, token & aksesibilitas | `scripts/check-i18n-design-system.sh` |
+| `engineering-principles-standards` | KISS, YAGNI, DRY/SSOT, stdlib-first, reuse, fail-fast | `scripts/check-engineering-principles.sh` |
 
 Semua checker berada di `.opencode/skills/<id>/scripts/` dan **read-only** (butuh `python3`).
 
@@ -56,7 +57,7 @@ planner ──(diskusi + APPROVAL human)──> .opencode/specs/<slug>.md
 ## Verifikasi Otomatis
 
 ```sh
-sh .opencode/scripts/test-checkers.sh   # uji semua 18 checker + hook dengan fixture good/bad
+sh .opencode/scripts/test-checkers.sh   # uji semua 19 checker + hook dengan fixture good/bad
 sh .opencode/scripts/check-all.sh       # jalankan checker + lint/test pada file proyek
 ```
 Hook pre-commit (opsional): `git config core.hooksPath .githooks`.
