@@ -1,0 +1,61 @@
+# Rahasia & kredensial (lihat .opencode/skills/git-standards)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_rsa.pub
+*.secret
+secrets.json
+credentials.json
+service-account*.json
+
+# Dependensi & artefak build
+node_modules/
+bun_modules/
+dist/
+build/
+out/
+coverage/
+.next/
+.nuxt/
+.svelte-kit/
+.turbo/
+.vite/
+*.tsbuildinfo
+
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.prof
+/cpu.out
+/mem.out
+
+# Python / cache umum
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Log, sementara, editor & OS
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+tmp/
+.tmp/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo

@@ -1,0 +1,57 @@
+#!/bin/sh
+# Pre-commit hook: jalankan checker statis pada file yang di-stage.
+# Aktifkan dengan: git config core.hooksPath .githooks
+set -u
+
+staged=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$staged" ] && exit 0
+
+status=0
+run_on() {
+  id=$1
+  shift
+  [ "$#" -gt 0 ] || return 0
+  short=${id%-standards}
+  [ "$id" = "git-standards" ] && short=staged
+  [ "$id" = "react-typescript-standards" ] && short=react-ts
+  script=".opencode/skills/$id/scripts/check-$short.sh"
+  [ -f "$script" ] || return 0
+  printf '%s\n' "$@" | xargs sh "$script" || status=1
+}
+
+for id in html-standards css-standards tailwind-standards javascript-standards typescript-standards \
+          react-standards react-typescript-standards nodejs-standards bun-standards golang-standards \
+          database-standards devops-standards appsec-standards testing-standards \
+          api-design-standards observability-standards i18n-design-system-standards; do
+  case "$id" in
+    html-standards) pat='\.html$' ;;
+    css-standards) pat='\.css$' ;;
+    tailwind-standards) pat='\.(html|jsx|tsx|js|ts|vue|svelte|css)$' ;;
+    javascript-standards) pat='\.(js|mjs|cjs|jsx|ts|tsx)$' ;;
+    typescript-standards) pat='\.(ts|tsx|mts|cts)$' ;;
+    react-standards) pat='\.(jsx|tsx|js|ts)$' ;;
+    react-typescript-standards) pat='\.(ts|tsx|mts|cts)$' ;;
+    nodejs-standards) pat='\.(js|mjs|cjs|ts|mts)$' ;;
+    bun-standards) pat='\.(js|mjs|cjs|jsx|ts|tsx|mts)$' ;;
+    golang-standards) pat='\.go$' ;;
+    database-standards) pat='\.(sql|ts|js|go)$' ;;
+    devops-standards) pat='(^|/)Dockerfile(\.|$)|\.dockerfile$|\.(yml|yaml)$' ;;
+    appsec-standards) pat='\.(ts|tsx|js|jsx|go|py|yml|yaml|json|sql|sh)$' ;;
+    testing-standards) pat='(\.test\.|\.spec\.|_test\.go$|test_[^/]*\.py$)' ;;
+    api-design-standards) pat='\.(yaml|yml|proto|ts|go)$' ;;
+    observability-standards) pat='\.(ts|tsx|js|mjs|go|yaml|yml|json)$' ;;
+    i18n-design-system-standards) pat='\.(tsx|jsx|ts|js|css|html|json)$' ;;
+  esac
+  matched=$(printf '%s\n' "$staged" | grep -Ei "$pat")
+  # shellcheck disable=SC2086
+  set -- $matched
+  run_on "$id" "$@"
+done
+
+sh .opencode/skills/git-standards/scripts/check-staged.sh || status=1
+
+if [ "$status" -ne 0 ]; then
+  echo "Commit dibatalkan: perbaiki error checker di atas (lihat git-standards)."
+  exit 1
+fi
+echo "Pre-commit checks lolos."

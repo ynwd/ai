@@ -1,0 +1,23 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  // Konvensi & peta skill/agent proyek dimuat ke semua sesi
+  "instructions": [".opencode/PROJECT_CONVENTIONS.md"],
+
+  // Pengaman global: berlaku sebelum permission spesifik tiap agent
+  "permissions": [
+    { "action": "shell", "resource": "git push --force*", "effect": "ask" },
+    { "action": "shell", "resource": "git push --force-with-lease*", "effect": "ask" },
+    { "action": "shell", "resource": "git reset --hard*", "effect": "ask" },
+    { "action": "shell", "resource": "git clean -f*", "effect": "ask" },
+    { "action": "shell", "resource": "git commit --no-verify*", "effect": "deny" },
+    { "action": "read", "resource": "*.env", "effect": "ask" },
+    { "action": "read", "resource": "*.env.*", "effect": "ask" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" }
+  ],
+
+  // Default tetap 'build' (agent planner/reviewer/orchestrator bersifat edit-deny)
+  "default_agent": "build",
+
+  "formatter": true
+}
