@@ -1,6 +1,7 @@
 #!/bin/sh
 # Uji regresi read-only untuk seluruh 18 checker skill + hook (butuh python3).
-# Membuat fixture di /tmp/opencode, menjalankan tiap checker pada kasus good/bad,
+# Membuat fixture di /tmp/opencode bila tersedia (selain itu di temp dir sistem),
+# menjalankan tiap checker pada kasus good/bad,
 # lalu memverifikasi exit code (0 = lolos, != 0 = ada temuan).
 # Pemakaian: sh .opencode/scripts/test-checkers.sh
 set -eu
@@ -114,6 +115,7 @@ FIXTURE_EXT = {
 
 
 SCRIPT_NAME = {"git-standards": "check-staged.sh", "react-typescript-standards": "check-react-ts.sh"}
+FIXTURE_BASE = "/tmp/opencode" if os.path.isdir("/tmp/opencode") else None
 
 
 def run_checker(skill, workdir, args, cwd=None):
@@ -130,7 +132,7 @@ def run_checker(skill, workdir, args, cwd=None):
 
 def main():
     failures = []
-    with tempfile.TemporaryDirectory(prefix="opencode-checkers-", dir="/tmp/opencode") as tmp:
+    with tempfile.TemporaryDirectory(prefix="opencode-checkers-", dir=FIXTURE_BASE) as tmp:
         for skill, (good, bad) in CASES.items():
             ext = FIXTURE_EXT[skill]
             wd = os.path.join(tmp, skill)
@@ -170,7 +172,7 @@ def main():
                 print("  bad output :", bad_res.stdout.strip().replace("\n", " | "))
 
     # Uji wiring pre-commit hook (checker terpasang, lolos pada good, gagal pada bad)
-    with tempfile.TemporaryDirectory(prefix="opencode-hook-", dir="/tmp/opencode") as hook_dir:
+    with tempfile.TemporaryDirectory(prefix="opencode-hook-", dir=FIXTURE_BASE) as hook_dir:
         for name in (".opencode", ".githooks"):
             shutil.copytree(os.path.join(ROOT, name), os.path.join(hook_dir, name))
         for args in (
